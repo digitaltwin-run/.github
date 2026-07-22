@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 organization: digitaltwin-run
 updated: 2026-07-22
 
@@ -41,3 +41,126 @@ quality_policy:
   observable: true
   reproducible: true
   continuous_integration_required: true
+
+consumer_groups:
+  runtime_twins:
+    - pc1
+    - pc2
+    - pc-user-pl
+    - urirun-twin-human
+  journey_twins:
+    - ifuri-buyer
+    - ifuri-customer
+  generated_analysis_scripts:
+    - pc1
+    - pc2
+    - pc-user-pl
+    - mobile-user-pl
+    - net-user-pl
+    - urirun-twin-human
+    - ifuri-buyer
+    - ifuri-customer
+    - report
+
+external_dependencies:
+  runtime_and_product:
+    - repository: if-uri/urirun
+      status: required
+      role: URI runtime, CLI, mesh and handler dispatch
+      consumers: [pc1, pc2, pc-user-pl, urirun-twin-human]
+    - repository: if-uri/urirun-contract
+      status: required
+      role: declarative route contracts, gates and code generation
+      consumers: [pc1]
+    - repository: if-uri/urirun-flow
+      status: required
+      role: typed URI flow authoring and YAML conversion
+      consumers: [pc1]
+    - repository: if-uri/urirun-capability
+      status: reference
+      role: invariant capability and contract descriptors
+      consumers: [pc-user-pl]
+    - repository: if-uri/ifuri-com
+      status: required
+      role: product website and PHP business surface
+      consumers: [ifuri-customer, ifuri-buyer]
+    - repository: if-uri/get-ifuri-com
+      status: required
+      role: installer and wheelhouse served in the virtual network
+      consumers: [ifuri-customer, pc2]
+    - repository: if-uri/urirun-multiplatform-test
+      status: optional
+      role: cross-platform installation verification and image provenance
+      consumers: [pc-user-pl, pc1]
+  connectors:
+    - repository: urirun-connectors/urirun-connector-human
+      status: required
+      role: human tasks and approvals through human URI routes
+      consumers: [pc1]
+    - repository: urirun-connectors/urirun-connector-kvm
+      status: required
+      role: screen capture and keyboard or mouse input
+      consumers: [pc1, pc-user-pl, urirun-twin-human]
+    - repository: urirun-connectors/urirun-connector-router
+      status: required
+      role: execution placement and routing diagnostics
+      consumers: [pc1]
+    - repository: urirun-connectors/urirun-connector-grants
+      status: optional
+      role: bounded-autonomy policy, grant and unlock control plane
+      consumers: [urirun-twin-human]
+    - repository: urirun-connectors/urirun-connector-planfile
+      status: optional
+      role: Planfile task operations exposed as URI processes
+      consumers: [urirun-twin-human]
+    - repository: urirun-connectors/urirun-connector-work
+      status: optional
+      role: lease-aware autonomous work and guarded handoff
+      consumers: [urirun-twin-human]
+    - repository: urirun-connectors/urirun-connector-loop
+      status: optional
+      role: corrective autonomy loop and twin delegation
+      consumers: [urirun-twin-human]
+    - repository: urirun-connectors/urirun-connector-twin
+      status: optional
+      role: environment probes, twin plans and Docker fallback
+      consumers: [urirun-twin-human]
+    - repository: urirun-connectors/urirun-connector-human-twin
+      status: optional
+      role: scoped delegated human representation
+      consumers: [urirun-twin-human]
+  development:
+    - repository: semcod/regix
+      role: regression measurement
+    - repository: semcod/prefact
+      role: static quality and issue scanning
+    - repository: semcod/vallm
+      role: generated-code validation
+    - repository: semcod/redup
+      role: structural, fuzzy and intent-aware duplication analysis
+    - repository: semcod/code2logic
+      role: control and data-flow analysis
+    - repository: semcod/code2llm
+      role: TOON architecture and refactoring reports
+    - repository: semcod/goal
+      role: commit and release automation
+    - repository: semcod/planfile
+      role: work-item automation and pc2 task support
+    - repository: semcod/sumd
+      role: structured documentation and summaries
+    - repository: oqlos/doql
+      role: declarative project and topology descriptions
+    - repository: tom-sapletta-com/glon
+      role: garbage-collection and memory utilities
+
+external_boundaries:
+  subactor:
+    direct_dependency: false
+    note: Agent orchestration is separate from executable twin runtime.
+
+workspace_path_debt:
+  - consumer: ifuri-customer
+    file: compose.ifuri.yml
+    historic_paths: [../ifuri-com, ../get-ifuri-com]
+    canonical_paths: [../../if-uri/ifuri-com, ../../if-uri/get-ifuri-com]
+    status: migration_required

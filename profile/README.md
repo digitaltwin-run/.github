@@ -37,6 +37,43 @@ Design and packaging tools live here as well, including `designer`,
   [`subactor`](https://github.com/subactor).
 - Executable environments, actors and evidence belong here.
 
-The machine-readable repository map is maintained in
-[`twin-manifest.yaml`](https://github.com/digitaltwin-run/.github/blob/main/twin-manifest.yaml).
+## Cross-organization dependencies
 
+Digital twins intentionally consume reusable runtime and connector repositories
+instead of copying their implementations.
+
+### Runtime, contracts and product surfaces
+
+| Repository | Responsibility | Main consumers |
+| --- | --- | --- |
+| [`if-uri/urirun`](https://github.com/if-uri/urirun) | URI runtime, CLI, mesh and handler dispatch | `pc1`, `pc2`, `pc-user-pl`, `urirun-twin-human` |
+| [`if-uri/urirun-contract`](https://github.com/if-uri/urirun-contract) | Declarative route contracts, validation and code generation | `pc1` vendored runtime |
+| [`if-uri/urirun-flow`](https://github.com/if-uri/urirun-flow) | Typed URI flow authoring and YAML conversion | `pc1` vendored runtime |
+| [`if-uri/urirun-capability`](https://github.com/if-uri/urirun-capability) | Minimal capability descriptors used to reason about available actions | `pc-user-pl` scenarios |
+| [`if-uri/ifuri-com`](https://github.com/if-uri/ifuri-com) | Product website and PHP business surface mounted into the twin | `ifuri-customer`, indirectly `ifuri-buyer` |
+| [`if-uri/get-ifuri-com`](https://github.com/if-uri/get-ifuri-com) | Static installer and wheelhouse served inside the virtual internet | `ifuri-customer`, `pc2` |
+| [`if-uri/urirun-multiplatform-test`](https://github.com/if-uri/urirun-multiplatform-test) | Cross-platform installation and CLI verification; optional desktop-image provenance | `pc-user-pl`, `pc1` |
+
+### Reusable connectors
+
+| Repository | URI responsibility | Main consumers |
+| --- | --- | --- |
+| [`urirun-connector-human`](https://github.com/urirun-connectors/urirun-connector-human) | Human tasks, approvals and physical-world actions through `human://` | `pc1` scenario |
+| [`urirun-connector-kvm`](https://github.com/urirun-connectors/urirun-connector-kvm) | Screen capture and keyboard/mouse input through `kvm://` | `pc1`, `pc-user-pl`, `urirun-twin-human` |
+| [`urirun-connector-router`](https://github.com/urirun-connectors/urirun-connector-router) | Selects and diagnoses where a URI action executes | `pc1` runtime |
+| [`urirun-connector-grants`](https://github.com/urirun-connectors/urirun-connector-grants) | Policy, grants and explicit autonomy unlocks | `urirun-twin-human` |
+| [`urirun-connector-planfile`](https://github.com/urirun-connectors/urirun-connector-planfile) | Exposes Planfile work items as URI processes | `urirun-twin-human` |
+| [`urirun-connector-work`](https://github.com/urirun-connectors/urirun-connector-work) | Lease-aware autonomous work control plane | `urirun-twin-human` integration |
+| [`urirun-connector-loop`](https://github.com/urirun-connectors/urirun-connector-loop) | Corrective autonomy loop and twin delegation | `urirun-twin-human` integration |
+| [`urirun-connector-twin`](https://github.com/urirun-connectors/urirun-connector-twin) | Environment probes, twin plans and Docker fallback | `urirun-twin-human` integration |
+| [`urirun-connector-human-twin`](https://github.com/urirun-connectors/urirun-connector-human-twin) | Scoped delegated representation of a human decision maker | `urirun-twin-human` integration |
+
+There is currently no direct runtime dependency on a `subactor/*` repository.
+`subactor/github-com` remains an agent-orchestration simulator, not a twin
+runtime component.
+
+The complete dependency register—including development and analysis tooling,
+delivery mode, status and workspace layout—is in
+[`DEPENDENCIES.md`](https://github.com/digitaltwin-run/.github/blob/main/DEPENDENCIES.md).
+The machine-readable organization and dependency map is maintained in
+[`twin-manifest.yaml`](https://github.com/digitaltwin-run/.github/blob/main/twin-manifest.yaml).
