@@ -27,14 +27,17 @@ repositories:
     - pwa
     - dockemu
     - dock2tauri
-    - tauridock
-    - taurido
-    - python
+    - twin-vm-converter
+  authoring_and_iot:
+    - blockly-infra-editor
+    - rpi-blockly-iot
   websites:
     - www
-  experiments_pending_rename:
-    - scratch
-    - scratch1
+  archived:
+    - repository: taurido
+      successor: dock2tauri
+    - repository: tauridock
+      successor: dock2tauri
 
 quality_policy:
   runnable: true

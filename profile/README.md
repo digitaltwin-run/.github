@@ -23,9 +23,11 @@ responsibilities:
 - [`report`](https://github.com/digitaltwin-run/report) turns URI event streams
   into readable timelines and videos.
 
-Design and packaging tools live here as well, including `designer`,
-`interactions`, `modules`, `pwa`, `dockemu`, `dock2tauri`, `tauridock` and
-`taurido`.
+Design, authoring and packaging tools live here as well, including `designer`,
+`interactions`, `modules`, `pwa`, `dockemu`, `dock2tauri`,
+`twin-vm-converter`, `blockly-infra-editor` and `rpi-blockly-iot`.
+The former `taurido` and `tauridock` repositories are archived; their canonical
+successor is `dock2tauri`.
 
 ## Ecosystem boundaries
 
@@ -77,3 +79,5 @@ delivery mode, status and workspace layout—is in
 [`DEPENDENCIES.md`](https://github.com/digitaltwin-run/.github/blob/main/DEPENDENCIES.md).
 The machine-readable organization and dependency map is maintained in
 [`twin-manifest.yaml`](https://github.com/digitaltwin-run/.github/blob/main/twin-manifest.yaml).
+The broader ownership and organization registry is maintained in
+[`ORGANIZATION_CATALOG.md`](https://github.com/digitaltwin-run/.github/blob/main/ORGANIZATION_CATALOG.md).
