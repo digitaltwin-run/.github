@@ -1,0 +1,43 @@
+schema_version: 1
+organization: digitaltwin-run
+updated: 2026-07-22
+
+boundaries:
+  runtime_and_protocols: if-uri
+  reusable_integrations: urirun-connectors
+  agent_orchestration: subactor
+
+repositories:
+  environments:
+    - net-user-pl
+    - pc-user-pl
+    - mobile-user-pl
+    - pc1
+    - pc2
+  actors:
+    - urirun-twin-human
+    - ifuri-buyer
+    - ifuri-customer
+  evidence:
+    - report
+  design_and_packaging:
+    - designer
+    - interactions
+    - modules
+    - pwa
+    - dockemu
+    - dock2tauri
+    - tauridock
+    - taurido
+    - python
+  websites:
+    - www
+  experiments_pending_rename:
+    - scratch
+    - scratch1
+
+quality_policy:
+  runnable: true
+  observable: true
+  reproducible: true
+  continuous_integration_required: true
