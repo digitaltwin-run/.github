@@ -79,6 +79,10 @@ external_dependencies:
       status: required
       role: typed URI flow authoring and YAML conversion
       consumers: [pc1]
+    - repository: if-uri/urirun-work
+      status: optional
+      role: shared scheduler and hierarchical resource-lock contract
+      consumers: [urirun-twin-human]
     - repository: if-uri/urirun-capability
       status: reference
       role: invariant capability and contract descriptors
@@ -118,7 +122,7 @@ external_dependencies:
       consumers: [urirun-twin-human]
     - repository: urirun-connectors/urirun-connector-work
       status: optional
-      role: lease-aware autonomous work and guarded handoff
+      role: lease-aware autonomous work and guarded handoff using if-uri/urirun-work locks
       consumers: [urirun-twin-human]
     - repository: urirun-connectors/urirun-connector-loop
       status: optional

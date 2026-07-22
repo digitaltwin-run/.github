@@ -51,6 +51,7 @@ instead of copying their implementations.
 | [`if-uri/urirun`](https://github.com/if-uri/urirun) | URI runtime, CLI, mesh and handler dispatch | `pc1`, `pc2`, `pc-user-pl`, `urirun-twin-human` |
 | [`if-uri/urirun-contract`](https://github.com/if-uri/urirun-contract) | Declarative route contracts, validation and code generation | `pc1` vendored runtime |
 | [`if-uri/urirun-flow`](https://github.com/if-uri/urirun-flow) | Typed URI flow authoring and YAML conversion | `pc1` vendored runtime |
+| [`if-uri/urirun-work`](https://github.com/if-uri/urirun-work) | Shared scheduler and hierarchical resource-lock contract | `urirun-twin-human`, through `urirun-connector-work` |
 | [`if-uri/urirun-capability`](https://github.com/if-uri/urirun-capability) | Minimal capability descriptors used to reason about available actions | `pc-user-pl` scenarios |
 | [`if-uri/ifuri-com`](https://github.com/if-uri/ifuri-com) | Product website and PHP business surface mounted into the twin | `ifuri-customer`, indirectly `ifuri-buyer` |
 | [`if-uri/get-ifuri-com`](https://github.com/if-uri/get-ifuri-com) | Static installer and wheelhouse served inside the virtual internet | `ifuri-customer`, `pc2` |
@@ -65,7 +66,7 @@ instead of copying their implementations.
 | [`urirun-connector-router`](https://github.com/urirun-connectors/urirun-connector-router) | Selects and diagnoses where a URI action executes | `pc1` runtime |
 | [`urirun-connector-grants`](https://github.com/urirun-connectors/urirun-connector-grants) | Policy, grants and explicit autonomy unlocks | `urirun-twin-human` |
 | [`urirun-connector-planfile`](https://github.com/urirun-connectors/urirun-connector-planfile) | Exposes Planfile work items as URI processes | `urirun-twin-human` |
-| [`urirun-connector-work`](https://github.com/urirun-connectors/urirun-connector-work) | Lease-aware autonomous work control plane | `urirun-twin-human` integration |
+| [`urirun-connector-work`](https://github.com/urirun-connectors/urirun-connector-work) | Lease-aware autonomous work control plane backed by `if-uri/urirun-work` lock semantics | `urirun-twin-human` integration |
 | [`urirun-connector-loop`](https://github.com/urirun-connectors/urirun-connector-loop) | Corrective autonomy loop and twin delegation | `urirun-twin-human` integration |
 | [`urirun-connector-twin`](https://github.com/urirun-connectors/urirun-connector-twin) | Environment probes, twin plans and Docker fallback | `urirun-twin-human` integration |
 | [`urirun-connector-human-twin`](https://github.com/urirun-connectors/urirun-connector-human-twin) | Scoped delegated representation of a human decision maker | `urirun-twin-human` integration |
