@@ -1,6 +1,6 @@
 # Organization catalog
 
-This catalog defines repository ownership boundaries for the Digital Twin Run ecosystem. The complete account-level organization inventory is stored in [`organizations.txt`](organizations.txt).
+This catalog defines repository ownership boundaries for the Digital Twin Run ecosystem. The complete account-level organization inventory is stored in [`organizations.txt`](organizations.txt), and the current site-only organization review is in [`ORGANIZATION_AUDIT.md`](ORGANIZATION_AUDIT.md).
 
 ## Canonical ownership
 
