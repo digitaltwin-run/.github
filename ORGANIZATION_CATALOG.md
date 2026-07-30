@@ -7,6 +7,7 @@ This catalog defines repository ownership boundaries for the Digital Twin Run ec
 | Organization | Status | Canonical responsibility | Main dependencies |
 | --- | --- | --- | --- |
 | `digitaltwin-run` | active | Executable twins, simulated environments, actor journeys, evidence and twin-authoring tools | `if-uri`, `urirun-connectors`, `semcod`, `oqlos` |
+| `uri-twin` | active | Versioned service capability baselines, safe observations and deterministic intent resolution | `urirun-connectors`, `digitaltwin-run` |
 | `if-uri` | active | URI runtime, protocols, contracts, execution primitives and product surfaces | `urirun-connectors` |
 | `urirun-connectors` | active | Reusable protocol and system integrations consumed through URI routes | `if-uri` |
 | `subactor` | active | Agent orchestration, delegation and actor runtimes; not the digital-twin runtime | connectors and external services |
@@ -31,11 +32,12 @@ This catalog defines repository ownership boundaries for the Digital Twin Run ec
 1. Put runnable twin instances and their evidence in `digitaltwin-run`.
 2. Put reusable URI execution primitives in `if-uri`.
 3. Put integrations with protocols, applications and devices in `urirun-connectors`.
-4. Put agent delegation and orchestration in `subactor`.
-5. Keep branded products in their own organization and declare cross-organization dependencies.
-6. Do not create an organization for a single experimental repository; incubate it in the personal account or the closest canonical organization.
-7. Rename `scratch`, `test`, `python` and similarly generic repositories before treating them as canonical.
-8. Archive superseded repositories only after preserving history or documenting the successor.
+4. Put reviewed capability maps and deterministic resolution primitives in `uri-twin`.
+5. Put agent delegation and orchestration in `subactor`.
+6. Keep branded products in their own organization and declare cross-organization dependencies.
+7. Do not create an organization for a single experimental repository; incubate it in the personal account or the closest canonical organization.
+8. Rename `scratch`, `test`, `python` and similarly generic repositories before treating them as canonical.
+9. Archive superseded repositories only after preserving history or documenting the successor.
 
 ## Current consolidation record
 

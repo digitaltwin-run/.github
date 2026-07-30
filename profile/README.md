@@ -22,6 +22,10 @@ responsibilities:
   human actors and journeys.
 - [`report`](https://github.com/digitaltwin-run/report) turns URI event streams
   into readable timelines and videos.
+- [`linkedin-service-twin`](https://github.com/digitaltwin-run/linkedin-service-twin)
+  and [`youtube-service-twin`](https://github.com/digitaltwin-run/youtube-service-twin)
+  model external social-service capabilities, local launch drafts and explicit
+  gaps before any account creation or publication.
 
 Design, authoring and packaging tools live here as well, including `designer`,
 `interactions`, `modules`, `pwa`, `dockemu`, `dock2tauri`,
@@ -38,6 +42,8 @@ successor is `dock2tauri`.
 - Agent orchestration belongs to
   [`subactor`](https://github.com/subactor).
 - Executable environments, actors and evidence belong here.
+- Runnable external-service twins belong here; reusable service connectors stay
+  in `urirun-connectors`, and the map/resolution contract stays in `uri-twin`.
 
 ## Cross-organization dependencies
 
@@ -48,6 +54,7 @@ instead of copying their implementations.
 
 | Repository | Responsibility | Main consumers |
 | --- | --- | --- |
+| [`uri-twin/uri-twin-core`](https://github.com/uri-twin/uri-twin-core) | Reviewed capability maps and fail-closed named-intent resolution | `linkedin-service-twin`, `youtube-service-twin` |
 | [`if-uri/urirun`](https://github.com/if-uri/urirun) | URI runtime, CLI, mesh and handler dispatch | `pc1`, `pc2`, `pc-user-pl`, `urirun-twin-human` |
 | [`if-uri/urirun-contract`](https://github.com/if-uri/urirun-contract) | Declarative route contracts, validation and code generation | `pc1` vendored runtime |
 | [`if-uri/urirun-flow`](https://github.com/if-uri/urirun-flow) | Typed URI flow authoring and YAML conversion | `pc1` vendored runtime |
@@ -61,6 +68,8 @@ instead of copying their implementations.
 
 | Repository | URI responsibility | Main consumers |
 | --- | --- | --- |
+| [`urirun-connector-linkedin`](https://github.com/urirun-connectors/urirun-connector-linkedin) | Official LinkedIn API and local credential-free post drafting through `linkedin://` | `linkedin-service-twin` |
+| [`urirun-connector-youtube`](https://github.com/urirun-connectors/urirun-connector-youtube) | Public metadata, transcript and highlight queries through `youtube://`; no upload route | `youtube-service-twin` |
 | [`urirun-connector-human`](https://github.com/urirun-connectors/urirun-connector-human) | Human tasks, approvals and physical-world actions through `human://` | `pc1` scenario |
 | [`urirun-connector-kvm`](https://github.com/urirun-connectors/urirun-connector-kvm) | Screen capture and keyboard/mouse input through `kvm://` | `pc1`, `pc-user-pl`, `urirun-twin-human` |
 | [`urirun-connector-router`](https://github.com/urirun-connectors/urirun-connector-router) | Selects and diagnoses where a URI action executes | `pc1` runtime |

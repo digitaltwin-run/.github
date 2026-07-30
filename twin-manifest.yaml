@@ -1,6 +1,6 @@
 schema_version: 2
 organization: digitaltwin-run
-updated: 2026-07-22
+updated: 2026-07-30
 
 boundaries:
   runtime_and_protocols: if-uri
@@ -18,6 +18,9 @@ repositories:
     - urirun-twin-human
     - ifuri-buyer
     - ifuri-customer
+  service_twins:
+    - linkedin-service-twin
+    - youtube-service-twin
   evidence:
     - report
   design_and_packaging:
@@ -54,6 +57,9 @@ consumer_groups:
   journey_twins:
     - ifuri-buyer
     - ifuri-customer
+  service_twins:
+    - linkedin-service-twin
+    - youtube-service-twin
   generated_analysis_scripts:
     - pc1
     - pc2
@@ -67,6 +73,10 @@ consumer_groups:
 
 external_dependencies:
   runtime_and_product:
+    - repository: uri-twin/uri-twin-core
+      status: required
+      role: reviewed capability baselines, observable maps and fail-closed intent resolution
+      consumers: [linkedin-service-twin, youtube-service-twin]
     - repository: if-uri/urirun
       status: required
       role: URI runtime, CLI, mesh and handler dispatch
@@ -100,6 +110,14 @@ external_dependencies:
       role: cross-platform installation verification and image provenance
       consumers: [pc-user-pl, pc1]
   connectors:
+    - repository: urirun-connectors/urirun-connector-linkedin
+      status: required
+      role: official LinkedIn API routes plus credential-free local post drafting
+      consumers: [linkedin-service-twin]
+    - repository: urirun-connectors/urirun-connector-youtube
+      status: required
+      role: credential-free public video metadata, transcript and highlight queries; upload is not implemented
+      consumers: [youtube-service-twin]
     - repository: urirun-connectors/urirun-connector-human
       status: required
       role: human tasks and approvals through human URI routes

@@ -16,6 +16,7 @@ The dependency classes are:
 
 | Repository | Status | Delivery | Description | Consumers |
 | --- | --- | --- | --- | --- |
+| [`uri-twin/uri-twin-core`](https://github.com/uri-twin/uri-twin-core) | required | pinned npm Git dependency (`v0.2.3`) | Reviewed baselines, safe observation envelopes, capability maps and named-intent resolution. | `linkedin-service-twin`, `youtube-service-twin` |
 | [`if-uri/urirun`](https://github.com/if-uri/urirun) | required | wheel, installer | Language-neutral URI runtime, CLI, mesh and handler dispatch. | `pc1`, `pc2`, `pc-user-pl`, `urirun-twin-human` |
 | [`if-uri/urirun-contract`](https://github.com/if-uri/urirun-contract) | required | vendored wheel | Declarative route contracts, gates, code generation and drift checks. | `pc1` |
 | [`if-uri/urirun-flow`](https://github.com/if-uri/urirun-flow) | required | vendored wheel | Typed URI flow authoring with Pydantic and YAML conversion. | `pc1` |
@@ -29,6 +30,8 @@ The dependency classes are:
 
 | Repository | Status | Delivery | Description | Consumers |
 | --- | --- | --- | --- | --- |
+| [`urirun-connectors/urirun-connector-linkedin`](https://github.com/urirun-connectors/urirun-connector-linkedin) | required | reviewed URI contract | Official LinkedIn REST API routes and credential-free local post drafting. Publication remains externally gated. | `linkedin-service-twin` |
+| [`urirun-connectors/urirun-connector-youtube`](https://github.com/urirun-connectors/urirun-connector-youtube) | required | reviewed URI contract | Public video metadata, transcript and highlight queries. The current connector intentionally has no upload route. | `youtube-service-twin` |
 | [`urirun-connectors/urirun-connector-human`](https://github.com/urirun-connectors/urirun-connector-human) | required | source mount | First-class human tasks, approvals and physical-world actions through `human://`. | `pc1` |
 | [`urirun-connectors/urirun-connector-kvm`](https://github.com/urirun-connectors/urirun-connector-kvm) | required | vendored wheel, optional extra | Screen capture plus keyboard and mouse input through `kvm://`. | `pc1`, `pc-user-pl`, `urirun-twin-human` |
 | [`urirun-connectors/urirun-connector-router`](https://github.com/urirun-connectors/urirun-connector-router) | required | vendored wheel | Diagnoses and selects where each URI action executes. | `pc1` |
